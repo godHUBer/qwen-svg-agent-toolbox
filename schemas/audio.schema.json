@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One audio cue on a scene timeline.\n\n``start_ms`` is relative to the scene start.  TTS, imported sound effects,\nmusic and CodeAudio events share this envelope; the codec and provider\nadapters are separate concerns and are not implemented in Phase 1.",
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "tts",
+        "sfx",
+        "music",
+        "code_audio"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "start_ms": {
+      "minimum": 0,
+      "title": "Start Ms",
+      "type": "integer"
+    },
+    "duration_ms": {
+      "exclusiveMinimum": 0,
+      "title": "Duration Ms",
+      "type": "integer"
+    },
+    "asset_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Asset Id"
+    },
+    "code_file": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Code File"
+    },
+    "text": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Text"
+    },
+    "gain_db": {
+      "default": 0.0,
+      "maximum": 24.0,
+      "minimum": -120.0,
+      "title": "Gain Db",
+      "type": "number"
+    }
+  },
+  "required": [
+    "id",
+    "kind",
+    "start_ms",
+    "duration_ms"
+  ],
+  "title": "AudioEvent",
+  "type": "object"
+}

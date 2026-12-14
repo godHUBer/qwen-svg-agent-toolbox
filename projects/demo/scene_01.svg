@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="scene-title scene-desc">
+  <title id="scene-title">Neon city street</title>
+  <desc id="scene-desc">A compact car on a wet street between illuminated towers at dusk.</desc>
+
+  <defs>
+    <linearGradient id="sky-gradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#080b1e"/>
+      <stop offset="0.48" stop-color="#241a4d"/>
+      <stop offset="0.78" stop-color="#6b2c5e"/>
+      <stop offset="1" stop-color="#140b22"/>
+    </linearGradient>
+    <linearGradient id="road-gradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1730"/>
+      <stop offset="1" stop-color="#080812"/>
+    </linearGradient>
+    <linearGradient id="glass-gradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9fe8ff" stop-opacity="0.72"/>
+      <stop offset="0.5" stop-color="#3c86b8" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#0c2b45" stop-opacity="0.8"/>
+    </linearGradient>
+    <linearGradient id="body-gradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff4d7e"/>
+      <stop offset="0.48" stop-color="#c62f66"/>
+      <stop offset="1" stop-color="#5d143d"/>
+    </linearGradient>
+    <linearGradient id="tower-gradient" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#11152d"/>
+      <stop offset="0.5" stop-color="#20264a"/>
+      <stop offset="1" stop-color="#0b0e22"/>
+    </linearGradient>
+    <radialGradient id="moon-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd9ef" stop-opacity="0.9"/>
+      <stop offset="0.35" stop-color="#ff8cc0" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#ff8cc0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="headlight-gradient" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff7c2" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#fff7c2" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="windows" width="34" height="44" patternUnits="userSpaceOnUse">
+      <rect width="34" height="44" fill="#151a35"/>
+      <rect x="7" y="9" width="12" height="18" rx="1" fill="#ffcf73" opacity="0.72"/>
+      <rect x="22" y="9" width="7" height="18" rx="1" fill="#65d9ff" opacity="0.42"/>
+    </pattern>
+    <filter id="soft-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="road-clip">
+      <path d="M0 690 L1920 690 L1920 1080 L0 1080 Z"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#sky-gradient)"/>
+  <circle cx="1570" cy="190" r="150" fill="url(#moon-glow)"/>
+  <circle cx="1570" cy="190" r="54" fill="#ffe6f2" opacity="0.92"/>
+  <g fill="#ffffff" opacity="0.72">
+    <circle cx="210" cy="112" r="1.6"/>
+    <circle cx="360" cy="186" r="1.1"/>
+    <circle cx="535" cy="96" r="1.8"/>
+    <circle cx="720" cy="158" r="1.2"/>
+    <circle cx="905" cy="104" r="1.7"/>
+    <circle cx="1120" cy="196" r="1.2"/>
+    <circle cx="1310" cy="118" r="1.5"/>
+    <circle cx="1720" cy="330" r="1.2"/>
+    <circle cx="290" cy="260" r="1"/>
+    <circle cx="1620" cy="260" r="1.3"/>
+  </g>
+
+  <g id="city" data-role="object" data-object-id="city">
+    <g id="skyline-back" fill="#11142c" opacity="0.95">
+      <path d="M0 520 L150 520 L150 430 L250 430 L250 520 L360 520 L360 390 L470 390 L470 520 L610 520 L610 455 L700 455 L700 520 L820 520 L820 360 L930 360 L930 520 L1060 520 L1060 420 L1180 420 L1180 520 L1320 520 L1320 395 L1430 395 L1430 520 L1560 520 L1560 470 L1660 470 L1660 520 L1810 520 L1810 440 L1920 440 L1920 520 Z"/>
+    </g>
+
+    <g id="tower-left" data-role="part" data-object-id="tower-left">
+      <path d="M80 520 L80 250 L270 250 L270 520 Z" fill="url(#tower-gradient)"/>
+      <rect x="104" y="275" width="132" height="235" fill="url(#windows)" opacity="0.82"/>
+      <rect x="96" y="258" width="148" height="8" rx="4" fill="#5ad7ff" opacity="0.8"/>
+      <path d="M96 310 L244 310" stroke="#ff5f9e" stroke-width="3" opacity="0.55"/>
+      <path d="M96 390 L244 390" stroke="#ff5f9e" stroke-width="3" opacity="0.55"/>
+    </g>
+
+    <g id="tower-right" data-role="part" data-object-id="tower-right">
+      <path d="M1570 520 L1570 285 L1790 285 L1790 520 Z" fill="url(#tower-gradient)"/>
+      <rect x="1594" y="310" width="168" height="190" fill="url(#windows)" opacity="0.78"/>
+      <rect x="1586" y="285" width="188" height="8" rx="4" fill="#ff82bd" opacity="0.75"/>
+      <path d="M1590 365 L1770 365" stroke="#5ad7ff" stroke-width="3" opacity="0.5"/>
+      <path d="M1590 420 L1770 420" stroke="#5ad7ff" stroke-width="3" opacity="0.5"/>
+    </g>
+
+    <g id="midtown" data-role="part" data-object-id="midtown">
+      <path d="M360 520 L360 410 L455 410 L455 520 Z" fill="#171b38"/>
+      <rect x="378" y="428" width="58" height="78" fill="url(#windows)" opacity="0.7"/>
+      <path d="M700 520 L700 380 L810 380 L810 520 Z" fill="#151935"/>
+      <rect x="718" y="398" width="74" height="98" fill="url(#windows)" opacity="0.72"/>
+      <path d="M1180 520 L1180 430 L1290 430 L1290 520 Z" fill="#181c3a"/>
+      <rect x="1198" y="448" width="66" height="60" fill="url(#windows)" opacity="0.7"/>
+    </g>
+
+    <g id="neon-signs" data-role="part" data-object-id="neon-signs">
+      <g filter="url(#soft-glow)">
+        <rect x="126" y="352" width="118" height="18" rx="9" fill="#ff4fa3" opacity="0.9"/>
+        <rect x="1610" y="392" width="128" height="18" rx="9" fill="#4fd6ff" opacity="0.9"/>
+        <rect x="724" y="322" width="58" height="18" rx="9" fill="#ffd166" opacity="0.82"/>
+      </g>
+    </g>
+
+    <g id="streetlights" data-role="part" data-object-id="streetlights">
+      <g stroke="#2a3156" stroke-width="7" stroke-linecap="round">
+        <path d="M390 520 L390 420 L430 420"/>
+        <path d="M1480 520 L1480 430 L1520 430"/>
+      </g>
+      <g filter="url(#soft-glow)">
+        <circle cx="430" cy="420" r="9" fill="#ffe6a3"/>
+        <circle cx="1520" cy="430" r="9" fill="#ffe6a3"/>
+      </g>
+    </g>
+  </g>
+
+  <g id="street" data-role="object" data-object-id="street">
+    <path d="M0 690 L1920 690 L1920 1080 L0 1080 Z" fill="url(#road-gradient)"/>
+    <g clip-path="url(#road-clip)" opacity="0.55">
+      <path d="M0 742 L1920 742" stroke="#6c5f91" stroke-width="2" opacity="0.5"/>
+      <path d="M0 820 L1920 820" stroke="#6c5f91" stroke-width="2" opacity="0.42"/>
+      <path d="M0 910 L1920 910" stroke="#6c5f91" stroke-width="2" opacity="0.34"/>
+      <g fill="#ffd3e2" opacity="0.28">
+        <rect x="780" y="712" width="350" height="5" rx="2.5"/>
+        <rect x="104" y="738" width="220" height="4" rx="2"/>
+        <rect x="1560" y="760" width="260" height="4" rx="2"/>
+      </g>
+    </g>
+    <g fill="#d9c9ff" opacity="0.35">
+      <rect x="82" y="1010" width="360" height="3" rx="1.5"/>
+      <rect x="1460" y="1040" width="330" height="3" rx="1.5"/>
+    </g>
+  </g>
+
+  <g id="car" data-role="object" data-object-id="car">
+    <g id="car-shadow">
+      <ellipse cx="940" cy="892" rx="255" ry="28" fill="#03030a" opacity="0.68"/>
+    </g>
+    <g id="car-body">
+      <path d="M700 842 L714 790 L752 742 L850 712 L1130 712 L1226 744 L1268 792 L1284 842 Z" fill="url(#body-gradient)"/>
+      <path d="M866 712 L938 656 L1052 656 L1124 712 Z" fill="#2a1438"/>
+      <path d="M956 664 L988 678 L1028 678 L1054 664 Z" fill="url(#glass-gradient)" opacity="0.9"/>
+      <path d="M878 726 L1114 726" stroke="#ffd5e4" stroke-width="3" opacity="0.35"/>
+      <path d="M736 770 L1250 770" stroke="#ff9fc0" stroke-width="2" opacity="0.28"/>
+      <path d="M1242 802 L1276 812 L1284 842 L1258 852 Z" fill="#ffe7ef" opacity="0.9"/>
+      <path d="M716 812 L692 826 L700 848 Z" fill="#ffd8e7" opacity="0.78"/>
+    </g>
+    <g id="car-wheels">
+      <g id="wheel-front">
+        <circle cx="790" cy="854" r="54" fill="#080810"/>
+        <circle cx="790" cy="854" r="31" fill="#25253a"/>
+        <circle cx="790" cy="854" r="12" fill="#9aa7c7"/>
+        <path d="M790 823 L790 885 M759 854 L821 854" stroke="#59627f" stroke-width="4"/>
+      </g>
+      <g id="wheel-rear">
+        <circle cx="1140" cy="854" r="54" fill="#080810"/>
+        <circle cx="1140" cy="854" r="31" fill="#25253a"/>
+        <circle cx="1140" cy="854" r="12" fill="#9aa7c7"/>
+        <path d="M1140 823 L1140 885 M1109 854 L1171 854" stroke="#59627f" stroke-width="4"/>
+      </g>
+    </g>
+    <g id="car-lights" filter="url(#soft-glow)">
+      <path d="M1276 806 L1338 812 L1338 826 L1276 822 Z" fill="url(#headlight-gradient)" opacity="0.9"/>
+      <path d="M714 818 L664 822 L664 834 L714 838 Z" fill="#ff8fb3" opacity="0.55"/>
+    </g>
+  </g>
+
+  <g id="foreground-reflection" data-role="part" data-object-id="foreground-reflection" opacity="0.32">
+    <g fill="#ff6f9f">
+      <rect x="730" y="960" width="430" height="5" rx="2.5"/>
+      <rect x="760" y="982" width="350" height="4" rx="2"/>
+      <rect x="1190" y="966" width="220" height="4" rx="2"/>
+    </g>
+    <g fill="#66d9ff">
+      <rect x="1160" y="996" width="260" height="4" rx="2"/>
+      <rect x="80" y="1026" width="180" height="4" rx="2"/>
+    </g>
+  </g>
+</svg>

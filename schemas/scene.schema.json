@@ -1,0 +1,286 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Animation": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "target": {
+          "title": "Target",
+          "type": "string"
+        },
+        "property": {
+          "enum": [
+            "transform",
+            "opacity",
+            "visibility",
+            "clip_path"
+          ],
+          "title": "Property",
+          "type": "string"
+        },
+        "keyframes": {
+          "items": {
+            "$ref": "#/$defs/Keyframe"
+          },
+          "minItems": 1,
+          "title": "Keyframes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "target",
+        "property",
+        "keyframes"
+      ],
+      "title": "Animation",
+      "type": "object"
+    },
+    "AudioEvent": {
+      "additionalProperties": false,
+      "description": "One audio cue on a scene timeline.\n\n``start_ms`` is relative to the scene start.  TTS, imported sound effects,\nmusic and CodeAudio events share this envelope; the codec and provider\nadapters are separate concerns and are not implemented in Phase 1.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "tts",
+            "sfx",
+            "music",
+            "code_audio"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "start_ms": {
+          "minimum": 0,
+          "title": "Start Ms",
+          "type": "integer"
+        },
+        "duration_ms": {
+          "exclusiveMinimum": 0,
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "asset_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Asset Id"
+        },
+        "code_file": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Code File"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Text"
+        },
+        "gain_db": {
+          "default": 0.0,
+          "maximum": 24.0,
+          "minimum": -120.0,
+          "title": "Gain Db",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "start_ms",
+        "duration_ms"
+      ],
+      "title": "AudioEvent",
+      "type": "object"
+    },
+    "Keyframe": {
+      "additionalProperties": false,
+      "description": "One keyframe on an animation track.\n\n``time_ms`` is relative to the start of the containing scene.  ``value`` is\nintentionally a JSON scalar: transforms are strings, opacity is a number\nand visibility is a keyword.  The renderer in Phase 3 owns parsing and\nsanitising those values; Phase 1 only validates their shape.",
+      "properties": {
+        "time_ms": {
+          "minimum": 0,
+          "title": "Time Ms",
+          "type": "integer"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            }
+          ],
+          "title": "Value"
+        },
+        "easing": {
+          "anyOf": [
+            {
+              "enum": [
+                "linear",
+                "ease",
+                "ease-in",
+                "ease-out",
+                "ease-in-out"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Easing"
+        }
+      },
+      "required": [
+        "time_ms",
+        "value"
+      ],
+      "title": "Keyframe",
+      "type": "object"
+    },
+    "Subtitle": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "start_ms": {
+          "minimum": 0,
+          "title": "Start Ms",
+          "type": "integer"
+        },
+        "end_ms": {
+          "exclusiveMinimum": 0,
+          "title": "End Ms",
+          "type": "integer"
+        },
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "start_ms",
+        "end_ms",
+        "text"
+      ],
+      "title": "Subtitle",
+      "type": "object"
+    },
+    "Visual": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "title": "File",
+          "type": "string"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        }
+      },
+      "required": [
+        "file"
+      ],
+      "title": "Visual",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "start_ms": {
+      "minimum": 0,
+      "title": "Start Ms",
+      "type": "integer"
+    },
+    "duration_ms": {
+      "exclusiveMinimum": 0,
+      "title": "Duration Ms",
+      "type": "integer"
+    },
+    "visual": {
+      "$ref": "#/$defs/Visual"
+    },
+    "animations": {
+      "items": {
+        "$ref": "#/$defs/Animation"
+      },
+      "title": "Animations",
+      "type": "array"
+    },
+    "audio_events": {
+      "items": {
+        "$ref": "#/$defs/AudioEvent"
+      },
+      "title": "Audio Events",
+      "type": "array"
+    },
+    "subtitles": {
+      "items": {
+        "$ref": "#/$defs/Subtitle"
+      },
+      "title": "Subtitles",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "start_ms",
+    "duration_ms",
+    "visual"
+  ],
+  "title": "Scene",
+  "type": "object"
+}

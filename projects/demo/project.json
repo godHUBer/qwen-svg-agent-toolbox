@@ -1,0 +1,25 @@
+{
+  "version": "1.0",
+  "project": {
+    "name": "neon-city-demo",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration_ms": 12000
+  },
+  "assets": [],
+  "scenes": [
+    {
+      "id": "scene_01",
+      "start_ms": 0,
+      "duration_ms": 12000,
+      "visual": {
+        "file": "scene_01.svg",
+        "description": "A stylized neon-lit city street at dusk with a compact car in the foreground."
+      },
+      "animations": [],
+      "audio_events": [],
+      "subtitles": []
+    }
+  ]
+}
